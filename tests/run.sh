@@ -64,6 +64,11 @@ if echo "$HOME_BODY" | grep -q "https://t.me/ypa25bot"; then
 else
   fail "GET / is missing the Telegram link"
 fi
+if echo "$HOME_BODY" | grep -q "https://wa.me/15551641703"; then
+  pass "GET / links WhatsApp (test number)"
+else
+  fail "GET / is missing the WhatsApp link"
+fi
 
 # 3. survey page is gated; /feedback redirects permanently to /survey
 SV=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' --max-time 5 "$BASE/survey")
