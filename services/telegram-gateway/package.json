@@ -1,0 +1,10 @@
+{
+  "name": "telegram-gateway",
+  "version": "1.0.0",
+  "description": "Telegram gateway for PlotFarms PA — transport only, no DB access",
+  "private": true,
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  }
+}
