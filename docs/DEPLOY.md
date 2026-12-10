@@ -85,6 +85,46 @@ To activate the messaging layer after pa-web is up:
    `check_availability` answer flips the row to `active` and PA starts
    routing to it. Set `service_pincodes` per store instance as needed.
 
+## 4c. Messaging-layer gateways (WhatsApp + Telegram)
+
+The gateways live in this repo under `services/wa-gateway` and
+`services/telegram-gateway` (adapted from the textiles gateways —
+transport only, no DB access; the WhatsApp token exists ONLY in the
+wa-gateway). They POST consumer messages to pa-web's
+`/api/pa/inbound`; pa-web's invoice relay sends bills back out
+through the wa-gateway's `/send` (`WA_GATEWAY_URL` in pa-web's .env,
+default `http://pa-wa-gateway:8080`). Design: docs/design/PA-Gateways.md.
+
+WhatsApp (pa-wa-gateway):
+
+1. `cd services/wa-gateway && cp .env.example .env` and fill on the
+   server: `WA_TOKEN`, `WA_PHONE_NUMBER_ID`, `WA_VERIFY_TOKEN`,
+   `WA_APP_SECRET` (Meta app → WhatsApp → API Setup / Settings →
+   Basic), `PA_INBOUND_SECRET` = the same value as pa-web's, and
+   `SARVAM_API_KEY` for voice notes.
+2. `docker compose up -d --build`, then
+   `curl http://127.0.0.1:8080/health` from inside the supabase
+   network host — expect `{"ok":true,"app":"wa-gateway",...}`.
+   (Port 8080 is container-internal; the container name is
+   `pa-wa-gateway`, distinct from the textiles `wa-gateway`.)
+3. Caddy: route a hostname to it, e.g. `pa-wa.plotfarms.com`
+   → `pa-wa-gateway:8080` (do NOT reuse the textiles
+   wa.plotfarms.com route). In the Meta app set the webhook callback
+   to `https://pa-wa.plotfarms.com/wa/webhook` with the same
+   `WA_VERIFY_TOKEN`, subscribed to `messages`.
+4. ONE number = ONE webhook. The POC uses the Meta test number
+   +1 (555) 164-1703 (the home page's WhatsApp link already points
+   at it: `https://wa.me/15551641703`). A test number can only
+   message recipients added in the Meta app (max 5) — for production,
+   register a real number and update the home-page link.
+5. Test end to end: open the WhatsApp link, send `2 kg mirchi` —
+   PA's registration flow should answer on WhatsApp.
+
+Telegram (pa-telegram-gateway, optional): same shape, but the bot
+token must be a DEDICATED consumer bot — a bot cannot long-poll and
+serve pa-web's webhook at the same time, so never give this gateway
+the token pa-web's built-in Telegram (employee link/AI) uses.
+
 ## 5. Create `services/pa-web/.env`
 
 Start from `.env.example` and fill it **on the server**:
