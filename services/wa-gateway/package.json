@@ -1,0 +1,10 @@
+{
+  "name": "wa-gateway",
+  "version": "1.0.0",
+  "description": "WhatsApp gateway for PlotFarms PA (Meta Cloud API) — transport only, no DB access",
+  "private": true,
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  }
+}

@@ -1,0 +1,13 @@
+services:
+  wa-gateway:
+    build: .
+    container_name: pa-wa-gateway
+    restart: unless-stopped
+    env_file: .env
+    networks:
+      - supabase
+
+networks:
+  supabase:
+    external: true
+    name: supabase_default
