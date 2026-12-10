@@ -66,6 +66,8 @@ const offersHandler = registerOffers(pool);
 const paApps = registerApps(pool);
 const paRouter = registerRouter(pool);
 const telegramHandler = registerTelegram(pool, auth, paRouter);
+const registerMessaging = require('./messaging');
+const messaging = registerMessaging(pool, telegramHandler);
 const issuesHandler = registerIssues(pool, auth);
 
 // Who does survey work, and who gets the Staff & HR page.
@@ -203,10 +205,13 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    /* ------------ PA invoice relay (vegibot → PA customer) ---------------
-     * VegiBot calls this after the owner approves a PA-channel order. We
-     * look up the PA user's Telegram chat and send them a bill summary.
-     * Authenticated with the same per-app secret PA uses to call vegibot. */
+    /* ------------ PA invoice relay (app → PA customer) ---------------
+     * A registered app calls this after the owner approves a
+     * PA-channel order. messaging.js sends the bill back on the SAME
+     * channel the user ordered on (Telegram via telegram.js,
+     * WhatsApp via the wa-gateway /send — messaging layer owns the
+     * channels). Authenticated with the same per-app secret PA uses
+     * to call the app. */
     if (req.method === 'POST' && p === '/api/pa/relay/invoice') {
       const expected = process.env.PA_APP_SECRET_VEGIBOT || '';
       if (!expected) { json(res, 503, { error: 'relay not configured' }); return; }
@@ -233,7 +238,7 @@ const server = http.createServer(async (req, res) => {
           `Invoice: ${invoice_no}`,
           amtStr ? `Amount: ${amtStr}` : null,
         ].filter(l => l !== null).join('\n');
-        result = await telegramHandler.sendDocumentToUser(paUserId, buf, pdf_filename, caption);
+        result = await messaging.sendDocumentToUser(paUserId, buf, pdf_filename, caption);
       } else {
         const msg = [
           `🧾 Your order has been approved!`,
@@ -244,7 +249,7 @@ const server = http.createServer(async (req, res) => {
           `The store will contact you to confirm delivery and payment.`,
           store_name ? `— ${store_name}` : null,
         ].filter(l => l !== null).join('\n');
-        result = await telegramHandler.sendToUser(paUserId, msg);
+        result = await messaging.sendToUser(paUserId, msg);
       }
       json(res, result.ok ? 200 : 422, result);
       return;
