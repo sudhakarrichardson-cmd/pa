@@ -77,7 +77,7 @@ const canStaff = user => auth.can(user, 'manage_users') || auth.can(user, 'offer
 // The logo files — public, read once at start, served from a fixed list
 // (no path from the request ever touches the file system).
 const ASSETS = {};
-for (const [name, type] of [['logo.webp', 'image/webp'], ['logo-mark.webp', 'image/webp'], ['favicon.png', 'image/png']]) {
+for (const [name, type] of [['logo.webp', 'image/webp'], ['logo-mark.webp', 'image/webp'], ['logo-transparent.webp', 'image/webp'], ['favicon.png', 'image/png']]) {
   try { ASSETS['/assets/' + name] = { type, body: fs.readFileSync(path.join(__dirname, 'assets', name)) }; }
   catch (e) { console.error('missing asset: ' + name); }
 }
