@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PlotFarms — Your Personal Assistant for Everything</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Personal Assistant by Plotfarms.com">
+<meta property="og:title" content="Happy New Year 2027">
+<meta property="og:description" content="నూతన సంవత్సర శుభాకాంక్షలు · Happy New Year 2027 — wishes from MS Reddy &amp; PlotFarms Team">
+<meta property="og:url" content="https://pa.plotfarms.com/">
+<meta property="og:image" content="https://pa.plotfarms.com/assets/logo.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Happy New Year 2027">
+<meta name="twitter:description" content="నూతన సంవత్సర శుభాకాంక్షలు · Happy New Year 2027 — wishes from MS Reddy &amp; PlotFarms Team">
+<meta name="twitter:image" content="https://pa.plotfarms.com/assets/logo.webp">
+
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <style>
   :root { --bg:#0d0b08; --panel:#171310; --panel2:#1f1913; --gold:#c9a227; --gold2:#e8c95a; --text:#f3ead8; --muted:#b8ab90; --line:#33291a; }
@@ -275,5 +286,125 @@ document.getElementById('issueSubmitBtn').addEventListener('click', async () => 
   } catch {}
 })();
 </script>
+
+<!-- New Year 2027 launch screen: Telugu first, then English. Live from 31 Dec 2026 23:00 IST for 36 hours -->
+<div id="ny2027" hidden>
+  <canvas id="nyFw"></canvas>
+
+  <div class="ny-card" id="nyTe">
+    <img class="ny-logo" src="/assets/logo.webp" alt="Personal Assistant by Plotfarms.com">
+    <div class="ny-head">నూతన సంవత్సర శుభాకాంక్షలు</div>
+    <div class="ny-year">2027</div>
+    <p class="ny-msg">కొత్త సంవత్సరం అంటే కొత్త మొదలు — కొత్త ఆశలు, కొత్త లక్ష్యాలు, కలిసి ఎదగడానికి కొత్త అవకాశాలు. మీకు, మీ కుటుంబానికి ఆరోగ్యం, ఆనందం, ప్రశాంతత, విజయం కలగాలని కోరుకుంటున్నాం.</p>
+    <div class="ny-chips"><span>ఆరోగ్యం</span><span>ఆనందం</span><span>ప్రశాంతత</span><span>విజయం</span></div>
+    <div class="ny-from">— ఎం.ఎస్. రెడ్డి &amp; ప్లాట్‌ఫార్మ్స్ టీమ్</div>
+    <button class="ny-btn" id="nyNext" type="button">తదుపరి →</button>
+    <p class="ny-yoga-line">కొత్త ఏడాది ఆరోగ్యంగా మొదలుపెట్టండి — HAbuild వైపు నుండి జనవరి 4 నుండి 21 రోజులు ఉచిత యోగా తరగతులు</p>
+    <a class="ny-yoga" href="https://habit.yoga/Radhika_viniv" target="_blank" rel="noopener">21 రోజులు ఉచిత యోగా తరగతుల్లో చేరండి ↗</a>
+  </div>
+
+  <div class="ny-card" id="nyEn" hidden>
+    <img class="ny-logo" src="/assets/logo.webp" alt="Personal Assistant by Plotfarms.com">
+    <div class="ny-head ny-head-en">Happy New Year</div>
+    <div class="ny-year">2027</div>
+    <p class="ny-msg">A new year is a fresh beginning — new hopes, new goals, and new opportunities to grow together. Wishing you and your family health, happiness, peace and success.</p>
+    <div class="ny-chips"><span>Health</span><span>Happiness</span><span>Peace</span><span>Success</span></div>
+    <div class="ny-from">— MS Reddy &amp; PlotFarms Team</div>
+    <button class="ny-btn" id="nyContinue" type="button">Continue →</button>
+    <p class="ny-yoga-line">Start the New Year healthy — 21 days of free yoga classes from January 4, courtesy HAbuild</p>
+    <a class="ny-yoga" href="https://habit.yoga/Radhika_viniv" target="_blank" rel="noopener">Join 21 Days Free Yoga Classes ↗</a>
+  </div>
+</div>
+<style>
+#ny2027{position:fixed;inset:0;z-index:9999;overflow:auto;font-family:"Noto Sans","Noto Sans Telugu","Segoe UI",sans-serif;
+  background:radial-gradient(ellipse at 50% 115%,#5b2a86 0%,#2a1450 48%,#120826 100%);transition:opacity .6s}
+#ny2027.ny-hide{opacity:0;pointer-events:none}
+#nyFw{position:fixed;inset:0}
+.ny-card{position:relative;z-index:2;max-width:640px;margin:4vh auto;padding:30px 26px 34px;text-align:center;color:#fff;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:26px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.ny-logo{width:118px;height:118px;border-radius:24px;box-shadow:0 0 38px rgba(199,146,255,.5)}
+.ny-head{margin-top:20px;font-size:clamp(28px,6vw,46px);font-weight:800;line-height:1.3;color:#ffe9b8}
+.ny-head-en{letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.ny-year{font-size:clamp(58px,12vw,104px);font-weight:900;line-height:1.05;letter-spacing:.06em;
+  background:linear-gradient(180deg,#fff,#e3c6ff 55%,#9d5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ny-msg{margin:14px auto 0;max-width:560px;font-size:clamp(14.5px,2.4vw,17.5px);line-height:1.65;color:#f3ecff}
+.ny-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.ny-chips span{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);font-size:13.5px}
+.ny-from{margin-top:22px;font-size:clamp(15px,2.6vw,19px);font-weight:600;line-height:1.55}
+.ny-btn{margin-top:24px;padding:13px 44px;border:none;border-radius:999px;cursor:pointer;font-size:16px;font-weight:700;color:#2a1450;
+  background:linear-gradient(92deg,#c792ff,#ffe9b8);box-shadow:0 8px 30px rgba(157,92,255,.55)}
+.ny-yoga-line{margin-top:26px;font-size:13.5px;line-height:1.6;color:#d9ccff}
+.ny-yoga{display:inline-block;margin-top:10px;padding:11px 26px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:600;color:#fff;
+  border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.06)}
+.ny-yoga:hover{background:rgba(255,255,255,.16)}
+@media (max-width:520px){.ny-card{margin:2vh 12px;padding:24px 16px 28px}}
+</style>
+<script>
+(function(){
+  var START = Date.parse('2026-12-31T23:00:00+05:30'); // starts now, 31 Dec 2026 11 PM IST
+  var END = START + 36 * 60 * 60 * 1000;                 // live for 36 hours
+  var now = Date.now();
+  if (now < START || now >= END) return;
+  try { if (sessionStorage.getItem('ny2027seen')) return; } catch(e) {}
+  var root = document.getElementById('ny2027');
+  root.hidden = false;
+  document.body.style.overflow = 'hidden';
+  var c = document.getElementById('nyFw'), x = c.getContext('2d'), W, H;
+  function rs(){ W = c.width = innerWidth; H = c.height = innerHeight; } rs(); addEventListener('resize', rs);
+  var COLORS = ['#ffe9b8','#c792ff','#ff5e7a','#5ec8ff','#9dff70','#ffffff','#ffb35e'];
+  var rockets = [], parts = [], alive = true;
+  function launch(tx){ rockets.push({ x: tx != null ? tx : W*(0.1+Math.random()*0.8), y: H,
+    vy: -(H*0.012+Math.random()*H*0.006), target: H*(0.12+Math.random()*0.36),
+    col: COLORS[Math.random()*COLORS.length|0] }); }
+  function burst(r){ var n = 70+Math.random()*50|0;
+    for (var i=0;i<n;i++){ var a = Math.random()*Math.PI*2, s = Math.random()*5.2+0.6;
+      parts.push({ x:r.x, y:r.y, vx:Math.cos(a)*s, vy:Math.sin(a)*s, life:1,
+        decay:0.008+Math.random()*0.012, col: Math.random()<0.75 ? r.col : COLORS[Math.random()*COLORS.length|0] }); } }
+  function tick(){ if (!alive) return;
+    x.globalCompositeOperation = 'destination-out'; x.fillStyle = 'rgba(0,0,0,0.18)'; x.fillRect(0,0,W,H);
+    x.globalCompositeOperation = 'lighter';
+    if (Math.random() < 0.045) launch();
+    rockets = rockets.filter(function(r){ r.y += r.vy; r.vy += 0.05;
+      x.fillStyle = r.col; x.beginPath(); x.arc(r.x, r.y, 2.4, 0, 7); x.fill();
+      if (r.y <= r.target || r.vy >= -1){ burst(r); return false; } return true; });
+    parts = parts.filter(function(p){ p.x += p.vx; p.y += p.vy; p.vy += 0.045; p.vx *= 0.985; p.life -= p.decay;
+      if (p.life <= 0) return false;
+      x.globalAlpha = Math.max(p.life,0); x.fillStyle = p.col;
+      x.beginPath(); x.arc(p.x, p.y, 2, 0, 7); x.fill(); x.globalAlpha = 1; return true; });
+    requestAnimationFrame(tick); }
+  for (var i=0;i<5;i++) setTimeout(launch, i*260);
+  tick();
+  root.addEventListener('pointerdown', function(e){
+    if (e.target.closest('button,a')) return;
+    burst({ x:e.clientX, y:e.clientY, col:COLORS[Math.random()*COLORS.length|0] }); });
+  var teCard = document.getElementById('nyTe'), enCard = document.getElementById('nyEn');
+  var showingTe = true, toggleTimer = null;
+  function showLang(te){
+    showingTe = te;
+    teCard.hidden = !te;
+    enCard.hidden = te;
+    root.scrollTop = 0;
+  }
+  function armToggle(){
+    clearInterval(toggleTimer);
+    toggleTimer = setInterval(function(){ showLang(!showingTe); }, 5000); // auto-toggle every 5 seconds
+  }
+  armToggle();
+  document.getElementById('nyNext').addEventListener('click', function(){
+    showLang(false);
+    armToggle();
+    for (var i=0;i<4;i++) setTimeout(launch, i*150);
+  });
+  document.getElementById('nyContinue').addEventListener('click', function(){
+    clearInterval(toggleTimer);
+    for (var i=0;i<7;i++) setTimeout(launch, i*130);       // grand finale
+    try { sessionStorage.setItem('ny2027seen','1'); } catch(e) {}
+    setTimeout(function(){ root.classList.add('ny-hide');
+      setTimeout(function(){ alive = false; root.remove(); document.body.style.overflow = ''; }, 650); }, 900);
+  });
+})();
+</script>
+
 </body>
 </html>
